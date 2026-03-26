@@ -3,7 +3,8 @@
   "version": "1.0.0",
   "main": "index.js",
   "scripts": {
-    "test": "npx ts-node --project tsconfig.json tests/index.test.ts"
+    "test": "npx ts-node --project tsconfig.json tests/index.test.ts && npx ts-node --project tsconfig.json tests/persistence.test.ts",
+    "cli": "npx ts-node --project tsconfig.json cli.ts"
   },
   "keywords": [],
   "author": "",

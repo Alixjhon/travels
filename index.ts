@@ -54,7 +54,38 @@ function getSummary(trip: Trip): string {
   return lines.join('\n')
 }
 
-export { type Activity, type Destination, type Trip, createTrip, addDestination, addActivity, getSummary }
+import fs from 'fs'
+
+function saveTrip(trip: Trip, filePath: string): void {
+  const data = JSON.stringify(trip, null, 2)
+  fs.writeFileSync(filePath, data, { encoding: 'utf-8' })
+}
+
+function loadTrip(filePath: string): Trip {
+  const raw = fs.readFileSync(filePath, { encoding: 'utf-8' })
+  const data = JSON.parse(raw) as Trip
+  if (!data || typeof data !== 'object' || !Array.isArray(data.destinations)) {
+    throw new Error(`Invalid trip data in file ${filePath}`)
+  }
+  return data
+}
+
+function saveTrips(trips: Trip[], filePath: string): void {
+  const data = JSON.stringify(trips, null, 2)
+  fs.writeFileSync(filePath, data, { encoding: 'utf-8' })
+}
+
+function loadTrips(filePath: string): Trip[] {
+  if (!fs.existsSync(filePath)) return []
+  const raw = fs.readFileSync(filePath, { encoding: 'utf-8' })
+  const data = JSON.parse(raw) as Trip[]
+  if (!Array.isArray(data)) {
+    throw new Error(`Invalid trips data in file ${filePath}`)
+  }
+  return data
+}
+
+export { type Activity, type Destination, type Trip, createTrip, addDestination, addActivity, getSummary, saveTrip, loadTrip, saveTrips, loadTrips }
 
 if (process.argv.includes('--demo')) {
   const trip = createTrip('Europe Spring 2026', 'Christine')
